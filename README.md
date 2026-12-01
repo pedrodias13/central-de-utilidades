@@ -7,7 +7,7 @@ O site reúne ferramentas práticas para facilitar cálculos do dia a dia.
 
 ## 🌐 Acesse o projeto
 
-[Central de Utilidades - Acessar página] https://pedrodias13.github.io/central-de-utilidades/
+Central de Utilidades - Acessar página: https://pedrodias13.github.io/central-de-utilidades/
 
 ## 💻 Tecnologias utilizadas
 
