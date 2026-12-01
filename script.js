@@ -112,46 +112,104 @@ function simularInvestimento() {
 
 // DIVISOR DE DESPESAS
 
+
+function calcularTotalDespesas(listaDespesas) {
+    let total = 0;
+
+    for (const despesa of listaDespesas) {
+        total += despesa.valor;
+    }
+
+    return total;
+}
+
 function dividirDespesas() {
-    let totalDespesas = 0;
-    let valorDespesa;
+    const despesas = [];
+    let continuar = true;
 
-    do {
-        const entrada = prompt("Digite o valor de uma despesa (ou 0 para finalizar):");
+    while (continuar) {
+        const descricao = prompt("Digite a descrição da despesa:");
 
-        if (entrada === null) {
+        if (descricao === null) {
             return;
         }
 
-        valorDespesa = Number(entrada);
-
-        if (!Number.isFinite(valorDespesa) || valorDespesa < 0) {
-            alert("Digite um valor válido ou 0 para finalizar!");
-            valorDespesa = -1;
-        } else {
-            totalDespesas += valorDespesa;
+        if (descricao.trim() === "") {
+            alert("Informe uma descrição válida!");
+            continue;
         }
 
-    } while (valorDespesa !== 0);
+        const valorDigitado = prompt("Digite o valor da despesa:");
 
-    if (totalDespesas <= 0) {
-        alert("Nenhuma despesa foi registrada!");
+        if (valorDigitado === null) {
+            return;
+        }
+
+        const valor = Number(valorDigitado.replace(",", "."));
+
+        if (!Number.isFinite(valor) || valor <= 0) {
+            alert("Digite um valor válido!");
+            continue;
+        }
+
+        despesas.push({
+            descricao: descricao.trim(),
+            valor: valor
+        });
+
+        const resposta = prompt(
+            "Deseja adicionar outra despesa?\nDigite S para sim ou N para finalizar."
+        );
+
+        if (resposta === null) {
+            return;
+        }
+
+        continuar = resposta.trim().toLowerCase() === "s";
+    }
+
+    if (despesas.length === 0) {
+        alert("Nenhuma despesa foi cadastrada!");
         return;
     }
 
-    const quantidadePessoas = Number(prompt("Quantas pessoas vão dividir as despesas?"));
+    const quantidadePessoas = Number(
+        prompt("Quantas pessoas vão dividir as despesas?")
+    );
 
     if (!Number.isInteger(quantidadePessoas) || quantidadePessoas <= 0) {
         alert("Digite uma quantidade de pessoas válida!");
         return;
     }
 
+    const totalDespesas = calcularTotalDespesas(despesas);
     const valorPorPessoa = totalDespesas / quantidadePessoas;
+
+    let detalhamento = "";
+
+    for (const despesa of despesas) {
+        detalhamento +=
+            "\n- " + despesa.descricao +
+            ": " + despesa.valor.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+    }
 
     alert(
         "DIVISOR DE DESPESAS\n\n" +
-        "Total das despesas: " + totalDespesas.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) +
+        "Despesas cadastradas:" +
+        detalhamento +
+        "\n\nTotal das despesas: " +
+        totalDespesas.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        }) +
         "\nQuantidade de pessoas: " + quantidadePessoas +
-        "\nValor para cada pessoa: " + valorPorPessoa.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+        "\nValor por pessoa: " +
+        valorPorPessoa.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        })
     );
 }
