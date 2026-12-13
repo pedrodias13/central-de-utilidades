@@ -30,9 +30,7 @@ function calcularPrecoFinal(preco, desconto) {
     const valorDesconto = preco * desconto / 100;
     return preco - valorDesconto;
 }
-
-
-// CALCULADORA DE PARCELAS
+
 
 function calcularParcelas() {
     const valorTotal = Number(prompt("Digite o valor total da compra:"));
@@ -58,9 +56,7 @@ function calcularParcelas() {
         "\nValor de cada parcela: " + valorParcela.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
     );
 }
-
-
-// SIMULADOR DE INVESTIMENTOS
+
 
 function simularInvestimento() {
     const investimentoInicial = Number(prompt("Digite o valor do investimento inicial:"));
@@ -109,10 +105,7 @@ function simularInvestimento() {
     );
 }
 
-
-// DIVISOR DE DESPESAS
-
-
+
 function calcularTotalDespesas(listaDespesas) {
     let total = 0;
 
