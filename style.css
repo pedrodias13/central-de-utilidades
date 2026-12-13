@@ -13,8 +13,7 @@ body {
     background-color: #d9d9d9;
     color: #003349;
 }
-
-/* CABEÇALHO */
+
 
 .cabecalho {
     background-color: #003349;
@@ -60,8 +59,7 @@ body {
 .cabecalho nav a:hover {
     color: #f2bd50;
 }
-
-/* APRESENTAÇÃO */
+
 
 .apresentacao {
     background-color: #003349;
@@ -124,8 +122,7 @@ body {
     height: auto;
     object-fit: contain;
 }
-
-/* FAIXA DOURADA */
+
 
 .faixa-dourada {
     width: 100%;
@@ -136,9 +133,7 @@ body {
     background-size: 101% 100%;
     background-color: #d9d9d9;
 }
-
-/* FERRAMENTAS */
-
+
 .ferramentas {
     padding: 35px 7% 55px;
     text-align: center;
@@ -175,8 +170,7 @@ body {
     justify-content: center;
     gap: 18px;
 }
-
-/* TRAÇOS LARANJAS */
+
 
 .titulo-ferramentas h2::before,
 .titulo-ferramentas h2::after {
@@ -209,8 +203,7 @@ body {
     color: #003349;
     margin-bottom: 50px;
 }
-
-/* CARDS */
+
 
 .container-cards {
     display: grid;
@@ -277,9 +270,7 @@ body {
     background: #ffe18a;
     transform: translateY(-3px);
 }
-
-/* DETALHE DOURADO DOS CARDS */
-
+
 .card::after {
     content: "";
     position: absolute;
@@ -294,9 +285,7 @@ body {
     pointer-events: none;
     z-index: 1;
 }
-
-/* RODAPÉ */
-
+
 footer {
     background-color: #003349;
     color: white;
@@ -356,9 +345,7 @@ footer::before {
     line-height: 1.4;
     text-align: center;
 }
-
-/* RESPONSIVIDADE */
-
+
 @media (max-width: 1000px) {
     .container-cards {
         grid-template-columns: repeat(2, 1fr);
