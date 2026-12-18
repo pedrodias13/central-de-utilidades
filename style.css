@@ -8,12 +8,10 @@
 }
 
 body {
-    zoom: 80%;
     font-family: 'Roboto', sans-serif;
     background-color: #d9d9d9;
     color: #003349;
 }
-
 
 .cabecalho {
     background-color: #003349;
@@ -59,7 +57,6 @@ body {
 .cabecalho nav a:hover {
     color: #f2bd50;
 }
-
 
 .apresentacao {
     background-color: #003349;
@@ -84,11 +81,7 @@ body {
     top: 0;
     width: 3px;
     height: 100%;
-    background: linear-gradient(
-        to bottom,
-        #f5a04a,
-        #ffe17a
-    );
+    background: linear-gradient(to bottom, #f5a04a, #ffe17a);
     border-radius: 10px;
 }
 
@@ -97,15 +90,7 @@ body {
     font-size: 50px;
     font-weight: 600;
     margin-bottom: 14px;
-
-    background: linear-gradient(
-        to top,
-        #b77b19 0%,
-        #d9a441 40%,
-        #f5d77b 75%,
-        #fff5c9 100%
-    );
-
+    background: linear-gradient(to top, #b77b19 0%, #d9a441 40%, #f5d77b 75%, #fff5c9 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -122,7 +107,6 @@ body {
     height: auto;
     object-fit: contain;
 }
-
 
 .faixa-dourada {
     width: 100%;
@@ -133,7 +117,7 @@ body {
     background-size: 101% 100%;
     background-color: #d9d9d9;
 }
-
+
 .ferramentas {
     padding: 35px 7% 55px;
     text-align: center;
@@ -170,7 +154,6 @@ body {
     justify-content: center;
     gap: 18px;
 }
-
 
 .titulo-ferramentas h2::before,
 .titulo-ferramentas h2::after {
@@ -182,19 +165,11 @@ body {
 }
 
 .titulo-ferramentas h2::before {
-    background: linear-gradient(
-        to right,
-        #f28b45,
-        #ffbd75
-    );
+    background: linear-gradient(to right, #f28b45, #ffbd75);
 }
 
 .titulo-ferramentas h2::after {
-    background: linear-gradient(
-        to left,
-        #f28b45,
-        #ffbd75
-    );
+    background: linear-gradient(to left, #f28b45, #ffbd75);
 }
 
 .descricao-ferramentas {
@@ -203,7 +178,6 @@ body {
     color: #003349;
     margin-bottom: 50px;
 }
-
 
 .container-cards {
     display: grid;
@@ -249,12 +223,9 @@ body {
     margin-bottom: 18px;
 }
 
-.card button {
-    background: linear-gradient(
-        90deg,
-        #f3d36e,
-        #e9b94c
-    );
+.card button,
+.card .botao-card {
+    background: linear-gradient(90deg, #f3d36e, #e9b94c);
     color: #003349;
     border: none;
     border-radius: 25px;
@@ -264,13 +235,18 @@ body {
     font-weight: 800;
     cursor: pointer;
     transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    z-index: 2;
 }
 
-.card button:hover {
+.card button:hover,
+.card .botao-card:hover {
     background: #ffe18a;
     transform: translateY(-3px);
 }
-
+
 .card::after {
     content: "";
     position: absolute;
@@ -285,7 +261,7 @@ body {
     pointer-events: none;
     z-index: 1;
 }
-
+
 footer {
     background-color: #003349;
     color: white;
@@ -305,13 +281,7 @@ footer::before {
     right: 0;
     top: -22px;
     height: 22px;
-    background: linear-gradient(
-        90deg,
-        #f5d77b,
-        #c58d24,
-        #ffe79b,
-        #bd8420
-    );
+    background: linear-gradient(90deg, #f5d77b, #c58d24, #ffe79b, #bd8420);
 }
 
 .rodape-logo {
@@ -345,7 +315,154 @@ footer::before {
     line-height: 1.4;
     text-align: center;
 }
-
+
+/* Páginas das calculadoras */
+
+.pagina-calculadora {
+    min-height: calc(100vh - 70px);
+    padding: 55px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.calculadora {
+    width: 100%;
+    max-width: 600px;
+    background-color: #003349;
+    color: white;
+    border: 3px solid #e9bd4e;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 7px 12px rgba(180, 132, 35, 0.25);
+}
+
+.calculadora h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #f5d77b;
+}
+
+.calculadora > p {
+    text-align: center;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+.calculadora form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.calculadora label {
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.calculadora input {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #d9d9d9;
+    border-radius: 8px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    outline: none;
+}
+
+.calculadora input:focus {
+    border-color: #e9bd4e;
+}
+
+.calculadora form button {
+    margin-top: 15px;
+}
+
+.calculadora button,
+.botao-voltar {
+    background: linear-gradient(90deg, #f3d36e, #e9b94c);
+    color: #003349;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 22px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    text-align: center;
+}
+
+.calculadora button:hover,
+.botao-voltar:hover {
+    background: #ffe18a;
+    transform: translateY(-2px);
+}
+
+.resultado {
+    background-color: #f1f1f1;
+    color: #003349;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 25px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.resultado:empty {
+    display: none;
+}
+
+.resultado h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.botao-voltar {
+    display: block;
+    margin-top: 20px;
+}
+
+.titulo-lista {
+    font-family: 'Oswald', sans-serif;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    color: #f5d77b;
+}
+
+.lista-despesas {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.lista-despesas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: #f1f1f1;
+    color: #003349;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+.lista-despesas li button {
+    background: #b43b3b;
+    color: white;
+    padding: 7px 12px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.lista-despesas li button:hover {
+    background: #8f2525;
+}
+
 @media (max-width: 1000px) {
     .container-cards {
         grid-template-columns: repeat(2, 1fr);
@@ -424,6 +541,23 @@ footer::before {
     }
 
     .rodape-logo {
+        flex-direction: column;
+    }
+
+    .pagina-calculadora {
+        padding: 30px 15px;
+    }
+
+    .calculadora {
+        padding: 25px 18px;
+    }
+
+    .calculadora h1 {
+        font-size: 27px;
+    }
+
+    .lista-despesas li {
+        align-items: flex-start;
         flex-direction: column;
     }
 }
